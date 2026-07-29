@@ -17,10 +17,12 @@ const TASKS: TaskType[] = [
 const TaskManager = () => {
   const [tasks, setTasks] = useState(TASKS)
 
-  const deleteTask = (task: TaskType) => {
+  const deleteTask = (deletedTask: TaskType) => {
     return () => {
-      if (confirm(`Are you sure you want to delete task "${task.title}"?`))
-        alert(`Deleting task ${task.id}`)
+      if(confirm(`Are you sure you want to delete the task ${deletedTask.title}`)) {
+        const newTasks = tasks.filter((task => task !== deletedTask))
+        setTasks(newTasks)
+      }
     }
   }
 
