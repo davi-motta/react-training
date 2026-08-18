@@ -19,7 +19,7 @@ const TaskManager = () => {
 
   const deleteTask = (deletedTask: TaskType) => {
     return () => {
-      if(confirm(`Are you sure you want to delete the task ${deletedTask.title}`)) {
+      if(confirm(`Are you sure you want to delete the task ${deletedTask.title}?`)) {
         const newTasks = tasks.filter((task => task !== deletedTask))
         setTasks(newTasks)
       }
