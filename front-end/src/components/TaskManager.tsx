@@ -17,14 +17,19 @@ const TASKS: TaskType[] = [
 const TaskManager = () => {
   const [tasks, setTasks] = useState(TASKS)
 
-  const deleteTask = (deletedTask: TaskType) => {
+  const handleDeleteTaskClick = (deletedTask: TaskType) => {
     return () => {
       if(confirm(`Are you sure you want to delete the task ${deletedTask.title}?`)) {
-        const newTasks = tasks.filter((task => task !== deletedTask))
-        setTasks(newTasks)
+        // const updateTasks = tasks.filter((task => task !== deletedTask))
+        // setTasks(updateTasks)
+
+        setTasks((prevTasks => prevTasks.filter( task => task !== deletedTask)))
       }
     }
   }
+
+  const pendingTasks = tasks.filter(task => !task.done)
+  // const completedTasks = tasks.filter(task => task.done)
 
   return (
     <>
@@ -54,7 +59,7 @@ const TaskManager = () => {
                   <label>{task.title}</label>
                   <button
                     className="destroy"
-                    onClick={deleteTask(task)}
+                    onClick={handleDeleteTaskClick(task)}
                   ></button>
                 </div>
                 <input
@@ -69,7 +74,8 @@ const TaskManager = () => {
 
         <footer className="footer">
           <span className="todo-count">
-            <strong>0</strong> item left
+            <strong>{pendingTasks.length}</strong> item 
+            {pendingTasks.length === 1 ? '' : 's'} left
           </span>
           <ul className="filters">
             <li>
